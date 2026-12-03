@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entrenamiento Entrevista Maestría en Argentina | Clase con María</title>
+  <!-- Google Fonts: Fredoka y Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            flamingo: '#FF79AC',
+            lightpink: '#FFB3D1',
+            softpink: '#FFEBF2',
+            eerie: '#121118',
+          },
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            body: ['Quicksand', 'sans-serif'],
+          },
+          boxShadow: {
+            'card': '0 10px 25px -5px rgba(18, 17, 24, 0.08), 0 8px 10px -6px rgba(255, 121, 172, 0.12)',
+            'pill': '0 4px 14px 0 rgba(255, 121, 172, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: #FFEBF2;
+      color: #121118;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-fredoka {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Animaciones suaves */
+    .fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Tarjeta 3D Flip para Módulo 2 */
+    .flip-card {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1.5rem;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Estados de emparejamiento (Módulo 1) */
+    .match-item {
+      transition: all 0.22s ease;
+      user-select: none;
+    }
+    .match-selected {
+      background-color: #FF79AC !important;
+      color: #FFFFFF !important;
+      border-color: #121118 !important;
+      transform: scale(1.02);
+      box-shadow: 0 6px 16px rgba(255, 121, 172, 0.4);
+    }
+    .match-correct {
+      background-color: #DCFCE7 !important;
+      color: #14532D !important;
+      border-color: #22C55E !important;
+      cursor: default !important;
+      opacity: 1 !important;
+    }
+    .match-wrong {
+      animation: shake 0.4s ease-in-out;
+      background-color: #FEE2E2 !important;
+      border-color: #EF4444 !important;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    /* Pulso de grabación/videollamada */
+    .live-dot {
+      animation: pulseDot 1.6s infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.25); }
+    }
+
+    /* Scrollbar estilizada */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFEBF2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FFB3D1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FF79AC;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-flamingo selection:text-white">
+
+  <!-- Toast de notificación discreto (sin alert) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+    <div class="bg-eerie text-white px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3 border-2 border-flamingo">
+      <span id="toast-icon" class="text-xl">✨</span>
+      <span id="toast-msg" class="font-semibold text-sm">Mensaje</span>
+    </div>
+  </div>
+
+  <!-- HEADER PRINCIPAL -->
+  <header class="bg-white border-b-2 border-lightpink sticky top-0 z-40 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-flamingo flex items-center justify-center text-white text-2xl shadow-pill shrink-0">
+          🇦🇷
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-xl sm:text-2xl font-bold text-eerie tracking-tight">Práctica para entrevista de Admisión: Argentina</h1>
+            <span class="text-xs font-bold uppercase tracking-wider bg-softpink text-eerie px-3 py-1 rounded-full border border-lightpink">
+              Estudiante: Iván S.
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-eerie/75 font-semibold">
+            De entender español en España 🇪🇸 a hablar con seguridad en Argentina 🇦🇷 • Meta: <span class="text-flamingo font-bold">9 de diciembre</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Barra de progreso global de sesión -->
+      <div class="flex items-center gap-3 bg-softpink px-4 py-2 rounded-2xl border border-lightpink w-full md:w-auto justify-between md:justify-end">
+        <div class="text-xs font-bold text-eerie">
+          Progreso de hoy: <span id="global-progress-text" class="text-flamingo text-sm">0%</span>
+        </div>
+        <div class="w-28 h-2.5 bg-white rounded-full overflow-hidden border border-lightpink">
+          <div id="global-progress-bar" class="h-full bg-flamingo transition-all duration-500 rounded-full" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NAVEGACIÓN POR MÓDULOS -->
+    <nav class="max-w-6xl mx-auto px-4 pb-3 pt-1 overflow-x-auto">
+      <div class="flex gap-2 min-w-max">
+        <button onclick="switchTab('mod1')" id="tab-mod1" class="nav-btn px-4 py-2.5 rounded-2xl font-fredoka font-semibold text-sm transition-all flex items-center gap-2 bg-eerie text-white shadow-md">
+          <span>🎧</span> 1. Oído Argentino
+        </button>
+        <button onclick="switchTab('mod2')" id="tab-mod2" class="nav-btn px-4 py-2.5 rounded-2xl font-fredoka font-semibold text-sm transition-all flex items-center gap-2 bg-softpink text-eerie hover:bg-lightpink/60">
+          <span>🛡️</span> 2. Kit Anti-Bloqueo
+        </button>
+        <button onclick="switchTab('mod3')" id="tab-mod3" class="nav-btn px-4 py-2.5 rounded-2xl font-fredoka font-semibold text-sm transition-all flex items-center gap-2 bg-softpink text-eerie hover:bg-lightpink/60">
+          <span>🧩</span> 3. Guion sin Memorizar
+        </button>
+        <button onclick="switchTab('mod4')" id="tab-mod4" class="nav-btn px-4 py-2.5 rounded-2xl font-fredoka font-semibold text-sm transition-all flex items-center gap-2 bg-softpink text-eerie hover:bg-lightpink/60">
+          <span>🎥</span> 4. Simulador en Vivo
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="max-w-6xl mx-auto w-full px-4 py-6 sm:py-8 flex-grow">
+
+    <!-- ===================================================================== -->
+    <!-- MÓDULO 1: OÍDO ARGENTINO (EMPAREJAMIENTO EN DOS COLUMNAS)              -->
+    <!-- ===================================================================== -->
+    <section id="section-mod1" class="module-section fade-in space-y-6">
+      <!-- Tarjeta introductoria -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-card border-2 border-lightpink">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-2 max-w-3xl">
+            <span class="inline-block bg-softpink text-flamingo font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider">
+              Paso 1 • Calentamiento de comprensión
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-eerie">De España a Argentina: entrena tu oído</h2>
+            <p class="text-sm sm:text-base text-eerie/85 leading-relaxed font-medium">
+              En Argentina, las entrevistas de maestría son cordiales y cercanas. No necesitas imitar el acento argentino, pero sí entender cuando usen el <strong>«vos»</strong> (en vez de <em>tú</em>) y algunas palabras distintas. Además, ¡evitaremos un falso amigo muy famoso!
+            </p>
+          </div>
+          <div class="bg-softpink p-4 rounded-2xl border border-lightpink shrink-0 text-center">
+            <p class="text-xs font-bold uppercase text-eerie/70">Parejas conectadas</p>
+            <p class="text-3xl font-fredoka font-bold text-flamingo mt-1"><span id="match-score">0</span> / 6</p>
+            <button onclick="resetMatchingGame()" class="mt-2 text-xs font-bold underline text-eerie hover:text-flamingo transition">
+              Reiniciar juego
+            </button>
+          </div>
+        </div>
+
+        <!-- Tip cultural rápido -->
+        <div class="mt-5 bg-softpink/70 border-l-4 border-flamingo p-4 rounded-r-2xl flex items-start gap-3">
+          <span class="text-2xl">💡</span>
+          <div class="text-sm text-eerie">
+            <strong>Regla de oro para Iván:</strong> En España es normal decir <em>«coger experiencia»</em> o <em>«coger un vuelo»</em>. En Argentina, el verbo <em>«coger»</em> tiene un sentido sexual vulgar. En tu entrevista usa siempre <strong>«adquirir / ganar experiencia»</strong> o <strong>«tomar un vuelo»</strong>.
+          </div>
+        </div>
+      </div>
+
+      <!-- Tablero de Emparejamiento en Dos Columnas -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-card border-2 border-lightpink">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+          <h3 class="text-xl font-bold text-eerie">Conecta cada expresión: haz clic en la izquierda y luego en su equivalente</h3>
+          <span id="match-hint" class="text-xs font-bold bg-eerie text-white px-3 py-1.5 rounded-full">
+            👆 Selecciona una tarjeta de España / Libro
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10">
+          <!-- Columna Izquierda: España / Libro -->
+          <div class="space-y-3">
+            <div class="flex items-center gap-2 pb-2 border-b-2 border-softpink">
+              <span class="text-xl">🇪🇸</span>
+              <h4 class="font-bold text-lg text-eerie">Lo que escuchas en España / Libros</h4>
+            </div>
+            <div id="col-spain" class="space-y-3"></div>
+          </div>
+
+          <!-- Columna Derecha: Argentina -->
+          <div class="space-y-3">
+            <div class="flex items-center gap-2 pb-2 border-b-2 border-softpink">
+              <span class="text-xl">🇦🇷</span>
+              <h4 class="font-bold text-lg text-eerie">Lo que escucharás en Argentina</h4>
+            </div>
+            <div id="col-argentina" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <!-- Banner de completado Módulo 1 -->
+        <div id="mod1-complete-banner" class="hidden mt-6 bg-green-100 border-2 border-green-500 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 fade-in">
+          <div class="flex items-center gap-3">
+            <span class="text-3xl">🎉</span>
+            <div>
+              <h4 class="font-bold text-green-900 text-lg">¡Excelente, Iván! Oído calibrado para Buenos Aires</h4>
+              <p class="text-sm text-green-800 font-medium">Todas las parejas quedan visibles en verde para que las repases cuando quieras.</p>
+            </div>
+          </div>
+          <button onclick="switchTab('mod2')" class="bg-eerie text-white font-fredoka px-5 py-2.5 rounded-2xl hover:bg-flamingo transition shrink-0">
+            Ir al Kit Anti-Bloqueo →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MÓDULO 2: KIT ANTI-BLOQUEO (MULETILLAS PUENTE + AUDIO TTS)            -->
+    <!-- ===================================================================== -->
+    <section id="section-mod2" class="module-section hidden fade-in space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-card border-2 border-lightpink">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-2 max-w-3xl">
+            <span class="inline-block bg-softpink text-flamingo font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider">
+              Paso 2 • Desbloqueo oral inmediato
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-eerie">Kit Anti-Bloqueo: nunca te quedes en silencio</h2>
+            <p class="text-sm sm:text-base text-eerie/85 font-medium">
+              Cuando entiendes la pregunta pero tu cerebro busca palabras en ruso o español, el silencio genera nervios. Usa estas <strong>frases puente</strong> para ganar 3 segundos con naturalidad. Haz clic en cada tarjeta para ver su apoyo en ruso/inglés y escucha el audio.
+            </p>
+          </div>
+          <div class="flex flex-col items-end gap-2 shrink-0">
+            <button onclick="markModuleVisited('mod2')" class="bg-softpink hover:bg-lightpink text-eerie font-bold text-xs px-4 py-2 rounded-xl border border-lightpink transition">
+              ✅ Marcar kit practicado
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid de Flashcards interactivas -->
+      <div id="flashcards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Generado dinámicamente por JS -->
+      </div>
+
+      <!-- Mini ejercicio de repetición rápida -->
+      <div class="bg-eerie text-white rounded-3xl p-6 sm:p-8 shadow-card flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="space-y-1">
+          <h3 class="text-xl font-bold text-lightpink">🎙️ Reto de 15 segundos</h3>
+          <p class="text-sm text-white/90">Elige 2 frases puente de arriba y úsalas ahora mismo para responder: <em>«¿Qué es lo que más te gusta de vivir en España?»</em></p>
+        </div>
+        <button onclick="switchTab('mod3')" class="bg-flamingo text-eerie font-fredoka font-bold px-6 py-3 rounded-2xl hover:bg-lightpink transition shrink-0">
+          Armar mi presentación →
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MÓDULO 3: CONSTRUCTOR DE RESPUESTA MÍNIMA VIABLE (SIN MEMORIZAR)      -->
+    <!-- ===================================================================== -->
+    <section id="section-mod3" class="module-section hidden fade-in space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-card border-2 border-lightpink">
+        <span class="inline-block bg-softpink text-flamingo font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider">
+          Paso 3 • Estructura sin memorizar
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-eerie mt-2">Constructor de Presentación: Puntos Clave</h2>
+        <p class="text-sm sm:text-base text-eerie/85 font-medium mt-1">
+          Si memorizas un texto largo palabra por palabra, olvidar una palabra te bloqueará. Mejor construye <strong>4 ideas ancla cortas</strong>. Puedes usar los botones de sugerencia o escribir tus propias ideas (pulsa <kbd class="bg-softpink px-2 py-0.5 rounded border border-lightpink text-xs font-bold">Enter</kbd> para pasar al siguiente paso).
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-6">
+          <!-- Formulario de 4 pasos (7 columnas) -->
+          <div class="lg:col-span-7 space-y-5">
+            <!-- Paso 1 -->
+            <div class="bg-softpink/50 p-4 rounded-2xl border border-lightpink space-y-2">
+              <div class="flex items-center justify-between">
+                <label for="step1-input" class="font-fredoka font-bold text-eerie text-base">
+                  1. Quién soy y mi recorrido (Rusia ➔ España)
+                </label>
+                <span class="text-xs font-bold text-flamingo">~15 seg</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="insertAnchor('step1-input', 'Soy Iván, soy de Rusia y hace tres años vivo en España.')" class="text-xs bg-white hover:bg-flamingo hover:text-white text-eerie font-semibold px-3 py-1 rounded-full border border-lightpink transition">
+                  + Base recomendada
+                </button>
+                <button type="button" onclick="insertAnchor('step1-input', 'Me llamo Iván, tengo formación en [tu área] y actualmente resido en España.')" class="text-xs bg-white hover:bg-flamingo hover:text-white text-eerie font-semibold px-3 py-1 rounded-full border border-lightpink transition">
+                  + Enfoque profesional
+                </button>
+              </div>
+              <input id="step1-input" type="text" data-next="step2-input" placeholder="Ej: Soy Iván, soy de Rusia y vivo en España desde hace tres años..." class="builder-input w-full px-4 py-3 rounded-xl bg-white border-2 border-lightpink focus:border-flamingo focus:outline-none text-sm font-semibold text-eerie" />
+            </div>
+
+            <!-- Paso 2 -->
+            <div class="bg-softpink/50 p-4 rounded-2xl border border-lightpink space-y-2">
+              <div class="flex items-center justify-between">
+                <label for="step2-input" class="font-fredoka font-bold text-eerie text-base">
+                  2. Mi formación y experiencia actual
+                </label>
+                <span class="text-xs font-bold text-flamingo">~15 seg</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="insertAnchor('step2-input', 'Estudié [carrera] y trabajé en proyectos relacionados con [tema].')" class="text-xs bg-white hover:bg-flamingo hover:text-white text-eerie font-semibold px-3 py-1 rounded-full border border-lightpink transition">
+                  + Estudios + experiencia
+                </button>
+                <button type="button" onclick="insertAnchor('step2-input', 'En los últimos años me especialicé en [área] y desarrollé habilidades de [habilidad].')" class="text-xs bg-white hover:bg-flamingo hover:text-white text-eerie font-semibold px-3 py-1 rounded-full border border-lightpink transition">
+                  + Especialización
+                </button>
+              </div>
+              <input id="step2-input" type="text" data-next="step3-input" placeholder="Ej: Estudié... y tengo experiencia en..." class="builder-input w-full px-4 py-3 rounded-xl bg-white border-2 border-lightpink focus:border-flamingo focus:outline-none text-sm font-semibold text-eerie" />
+            </div>
+
+            <!-- Paso 3 -->
+            <div class="bg-softpink/50 p-4 rounded-2xl border border-lightpink space-y-2">
+              <div class="flex items-center justify-between">
+                <label for="step3-input" class="font-fredoka font-bold text-eerie text-base">
+                  3. Por qué esta maestría en concreto
+                </label>
+                <span class="text-xs font-bold text-flamingo">~15 seg</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="insertAnchor('step3-input', 'Me interesa esta maestría porque combina teoría y práctica en [tema clave].')" class="text-xs bg-white hover:bg-flamingo hover:text-white text-eerie font-semibold px-3 py-1 rounded-full border border-lightpink transition">
+                  + Teoría y práctica
+                </button>
+                <button type="button" onclick="insertAnchor('step3-input', 'Quiero dar el siguiente paso profesional y profundizar en [área de la maestría].')" class="text-xs bg-white hover:bg-flamingo hover:text-white text-eerie font-semibold px-3 py-1 rounded-full border border-lightpink transition">
+                  + Crecimiento profesional
+                </button>
+              </div>
+              <input id="step3-input" type="text" data-next="step4-input" placeholder="Ej: Quiero hacer esta maestría porque..." class="builder-input w-full px-4 py-3 rounded-xl bg-white border-2 border-lightpink focus:border-flamingo focus:outline-none text-sm font-semibold text-eerie" />
+            </div>
+
+            <!-- Paso 4 -->
+            <div class="bg-softpink/50 p-4 rounded-2xl border border-lightpink space-y-2">
+              <div class="flex items-center justify-between">
+                <label for="step4-input" class="font-fredoka font-bold text-eerie text-base">
+                  4. Por qué elegí Argentina
+                </label>
+                <span class="text-xs font-bold text-flamingo">~15 seg</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="insertAnchor('step4-input', 'Elegí Argentina por su alto nivel académico y porque quiero sumergirme de verdad en el español.')" class="text-xs bg-white hover:bg-flamingo hover:text-white text-eerie font-semibold px-3 py-1 rounded-full border border-lightpink transition">
+                  + Nivel académico + inmersión
+                </button>
+                <button type="button" onclick="insertAnchor('step4-input', 'Valoro mucho la calidad universitaria de Argentina y la apertura cultural de Buenos Aires.')" class="text-xs bg-white hover:bg-flamingo hover:text-white text-eerie font-semibold px-3 py-1 rounded-full border border-lightpink transition">
+                  + Cultura y universidad
+                </button>
+              </div>
+              <input id="step4-input" type="text" data-next="generate" placeholder="Ej: Elegí Argentina porque..." class="builder-input w-full px-4 py-3 rounded-xl bg-white border-2 border-lightpink focus:border-flamingo focus:outline-none text-sm font-semibold text-eerie" />
+            </div>
+
+            <button onclick="generatePitchCard()" class="w-full bg-flamingo hover:bg-eerie text-white font-fredoka font-bold text-lg py-3.5 rounded-2xl shadow-pill transition-all flex items-center justify-center gap-2">
+              <span>✨</span> Generar mi Tarjeta de Apoyo Visual
+            </button>
+          </div>
+
+          <!-- Vista previa: Tarjeta de Apoyo Visual (5 columnas) -->
+          <div class="lg:col-span-5 flex flex-col">
+            <div class="bg-eerie text-white rounded-3xl p-6 sm:p-7 shadow-card flex-grow flex flex-col justify-between border-4 border-lightpink">
+              <div>
+                <div class="flex items-center justify-between border-b border-white/15 pb-4 mb-5">
+                  <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-flamingo">Chuleta Visual • Sin Leer</span>
+                    <h3 class="text-xl font-bold text-white mt-0.5">Mapa Mental de Iván</h3>
+                  </div>
+                  <span class="text-2xl">🧭</span>
+                </div>
+
+                <div id="pitch-output" class="space-y-4">
+                  <div class="bg-white/10 p-3.5 rounded-2xl border border-white/10">
+                    <span class="text-xs font-bold text-lightpink uppercase">1. Origen y presente</span>
+                    <p id="out-1" class="text-sm font-semibold text-white/95 mt-1">Soy Iván, de Rusia, viviendo en España hace ~3 años.</p>
+                  </div>
+                  <div class="bg-white/10 p-3.5 rounded-2xl border border-white/10">
+                    <span class="text-xs font-bold text-lightpink uppercase">2. Base profesional</span>
+                    <p id="out-2" class="text-sm font-semibold text-white/95 mt-1">Completa el paso 2 para ver tu idea clave aquí...</p>
+                  </div>
+                  <div class="bg-white/10 p-3.5 rounded-2xl border border-white/10">
+                    <span class="text-xs font-bold text-lightpink uppercase">3. Objetivo Maestría</span>
+                    <p id="out-3" class="text-sm font-semibold text-white/95 mt-1">Completa el paso 3 para ver tu idea clave aquí...</p>
+                  </div>
+                  <div class="bg-white/10 p-3.5 rounded-2xl border border-white/10">
+                    <span class="text-xs font-bold text-lightpink uppercase">4. Destino Argentina</span>
+                    <p id="out-4" class="text-sm font-semibold text-white/95 mt-1">Completa el paso 4 para ver tu idea clave aquí...</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-white/15 flex flex-wrap gap-2">
+                <button onclick="speakPitch()" class="flex-1 bg-flamingo text-eerie font-fredoka font-bold text-sm py-2.5 px-4 rounded-xl hover:bg-lightpink transition flex items-center justify-center gap-2">
+                  <span>🔊</span> Escuchar guía
+                </button>
+                <button onclick="copyPitch()" class="bg-white/15 hover:bg-white/25 text-white font-fredoka font-bold text-sm py-2.5 px-4 rounded-xl transition flex items-center justify-center gap-2">
+                  <span>📋</span> Copiar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MÓDULO 4: SIMULADOR DE ENTREVISTA EN VIVO (MODO VIDEOLLAMADA)         -->
+    <!-- ===================================================================== -->
+    <section id="section-mod4" class="module-section hidden fade-in space-y-6">
+      <!-- Marco tipo Videollamada -->
+      <div class="bg-eerie text-white rounded-3xl overflow-hidden shadow-card border-4 border-lightpink">
+        <!-- Barra superior de videollamada -->
+        <div class="bg-black/40 px-6 py-4 flex flex-wrap items-center justify-between gap-4 border-b border-white/10">
+          <div class="flex items-center gap-3">
+            <span class="w-3 h-3 rounded-full bg-red-500 live-dot"></span>
+            <span class="font-fredoka font-semibold text-sm sm:text-base tracking-wide">
+              Sala Virtual: Comité de Admisión • Universidad en Argentina 🇦🇷
+            </span>
+          </div>
+
+          <!-- Temporizador de respuesta -->
+          <div class="flex items-center gap-3">
+            <div class="bg-white/10 px-4 py-1.5 rounded-xl flex items-center gap-2 border border-white/15">
+              <span class="text-sm">⏱️</span>
+              <span id="timer-display" class="font-fredoka font-bold text-lg text-lightpink">01:00</span>
+            </div>
+            <button onclick="toggleTimer()" id="timer-btn" class="bg-flamingo text-eerie font-fredoka font-bold text-xs sm:text-sm px-4 py-2 rounded-xl hover:bg-lightpink transition">
+              Iniciar 60s
+            </button>
+            <button onclick="resetTimer()" class="bg-white/10 hover:bg-white/20 text-white text-xs font-bold px-3 py-2 rounded-xl transition">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Cuerpo de la videollamada -->
+        <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Panel del Entrevistador (8 cols) -->
+          <div class="lg:col-span-8 bg-white/5 rounded-3xl p-6 border border-white/10 flex flex-col justify-between space-y-6">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-lightpink text-eerie flex items-center justify-center text-2xl font-bold shadow">
+                  🧉
+                </div>
+                <div>
+                  <p class="font-fredoka font-bold text-base text-white">Prof. Martín (Comité de Admisión)</p>
+                  <p class="text-xs text-lightpink font-semibold">Buenos Aires, Argentina • En línea</p>
+                </div>
+              </div>
+              <span id="question-category-badge" class="bg-flamingo/20 text-lightpink border border-flamingo/40 text-xs font-bold px-3 py-1 rounded-full">
+                Presentación
+              </span>
+            </div>
+
+            <!-- Pregunta actual en pantalla -->
+            <div class="bg-white text-eerie rounded-2xl p-6 shadow-lg relative">
+              <p class="text-xs font-bold uppercase tracking-wider text-flamingo mb-2">Pregunta del entrevistador:</p>
+              <h3 id="current-question-text" class="text-xl sm:text-2xl font-fredoka font-bold leading-snug">
+                «¡Hola Iván! Qué gusto conocerte. Para empezar, contame un poco sobre vos y qué te trajo hasta esta maestría.»
+              </h3>
+
+              <div class="mt-5 flex flex-wrap items-center gap-3">
+                <button onclick="speakCurrentQuestion()" class="bg-eerie text-white hover:bg-flamingo hover:text-eerie font-fredoka font-bold text-sm px-4 py-2.5 rounded-xl transition flex items-center gap-2">
+                  <span>🔊</span> Escuchar pregunta
+                </button>
+                <button onclick="toggleQuestionHint()" class="bg-softpink text-eerie hover:bg-lightpink font-fredoka font-bold text-sm px-4 py-2.5 rounded-xl border border-lightpink transition flex items-center gap-2">
+                  <span>💡</span> Pista / Estructura anti-bloqueo
+                </button>
+              </div>
+
+              <!-- Cajón desplegable de ayuda -->
+              <div id="question-hint-box" class="hidden mt-4 bg-softpink/80 border-l-4 border-flamingo p-4 rounded-r-xl text-sm text-eerie space-y-1.5 fade-in">
+                <p class="font-bold text-eerie">🎯 Fórmula de 3 pasos para responder sin trabarte:</p>
+                <p id="question-hint-text" class="font-medium">
+                  1) Saluda cordial («¡Hola! Muchas gracias...»). 2) Usa tus 4 puntos del Módulo 3 (Origen ➔ Formación ➔ Por qué esta maestría ➔ Por qué Argentina). 3) Cierra con «Y por eso estoy muy entusiasmado con esta oportunidad».
+                </p>
+              </div>
+            </div>
+
+            <!-- Controles de navegación y evaluación en vivo -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+              <div class="flex items-center gap-2 w-full sm:w-auto">
+                <button onclick="markQuestionStatus('mastered')" class="flex-1 sm:flex-initial bg-green-500/20 hover:bg-green-500/30 text-green-300 border border-green-500/50 font-fredoka font-bold text-sm px-4 py-2.5 rounded-xl transition">
+                  ✅ Dominada
+                </button>
+                <button onclick="markQuestionStatus('practice')" class="flex-1 sm:flex-initial bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/50 font-fredoka font-bold text-sm px-4 py-2.5 rounded-xl transition">
+                  🔄 Practicar más
+                </button>
+              </div>
+
+              <button onclick="nextRandomQuestion()" class="w-full sm:w-auto bg-flamingo hover:bg-lightpink text-eerie font-fredoka font-bold text-base px-6 py-3 rounded-2xl shadow-pill transition flex items-center justify-center gap-2">
+                <span>🎲</span> Sacar pregunta sorpresa
+              </button>
+            </div>
+          </div>
+
+          <!-- Panel lateral: Banco de preguntas y estado (4 cols) -->
+          <div class="lg:col-span-4 bg-white/5 rounded-3xl p-5 border border-white/10 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h4 class="font-fredoka font-bold text-base text-lightpink">📋 Lista de Preguntas Clave</h4>
+                <span id="mastered-counter" class="text-xs font-bold bg-white/10 px-2.5 py-1 rounded-full">0 / 8</span>
+              </div>
+              <p class="text-xs text-white/70 mb-3">Haz clic en cualquier pregunta para practicarla directamente:</p>
+              <div id="questions-list" class="space-y-2 max-h-80 overflow-y-auto pr-1">
+                <!-- Generado dinámicamente por JS -->
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/10 text-xs text-white/75 flex items-center justify-between">
+              <span>Recuerda: frases cortas y claras.</span>
+              <span class="text-flamingo font-bold">¡Vos podés! 💪</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t-2 border-lightpink py-4 px-4 mt-8">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-semibold text-eerie/70">
+      <p>Material personalizado para la preparación de entrevista de maestría de <strong class="text-eerie">Iván</strong> • Clase con <strong class="text-flamingo">María</strong></p>
+      <p>Consejo: Hablar despacio transmite seguridad y claridad ✨</p>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT DE INTERACTIVIDAD -->
+  <script>
+    // =========================================================================
+    // ESTADO GLOBAL DE LA APLICACIÓN
+    // =========================================================================
+    const state = {
+      activeTab: 'mod1',
+      matchedCount: 0,
+      selectedLeft: null,
+      selectedRight: null,
+      mod2Visited: false,
+      mod3Generated: false,
+      currentQuestionIndex: 0,
+      questionStatuses: {}, // { index: 'mastered' | 'practice' }
+      timerSeconds: 60,
+      timerInterval: null,
+      timerRunning: false
+    };
+
+    // =========================================================================
+    // DATOS DEL MÓDULO 1: OÍDO ARGENTINO (ESPAÑA VS ARGENTINA)
+    // =========================================================================
+    const matchingPairs = [
+      {
+        id: 1,
+        spain: "Cuéntame un poco sobre ti",
+        argentina: "Contame un poco sobre vos",
+        note: "Uso de 'vos' en imperativo y pronombre"
+      },
+      {
+        id: 2,
+        spain: "El máster. Hacer un máster",
+        argentina: "La maestría. Hacer una maestría",
+        note: "En Argentina es femenino: 'la maestría'"
+      },
+      {
+        id: 3,
+        spain: "Coger experiencia profesional",
+        argentina: "Adquirir o ganar experiencia",
+        note: "¡Clave! Evitar el verbo 'coger' en Argentina"
+      },
+      {
+        id: 4,
+        spain: "Vale, perfecto, entiendo",
+        argentina: "Dale, buenísimo, perfecto",
+        note: "'Dale' equivale al 'vale' de España"
+      },
+      {
+        id: 5,
+        spain: "Mi ordenador y mi móvil",
+        argentina: "Mi computadora y mi celular",
+        note: "Vocabulario cotidiano en videollamadas"
+      },
+      {
+        id: 6,
+        spain: "¿Qué te ha motivado a venir?",
+        argentina: "¿Qué te motivó a venir para acá?",
+        note: "Pretérito indefinido en vez de perfecto"
+      }
+    ];
+
+    // =========================================================================
+    // DATOS DEL MÓDULO 2: KIT ANTI-BLOQUEO (MULETILLAS PUENTE)
+    // =========================================================================
+    const antiBlockCards = [
+      {
+        category: "Para ganar 3 segundos",
+        icon: "⏳",
+        phrase: "Es una muy buena pregunta. A ver, cómo lo explico...",
+        ru: "Это очень хороший вопрос. Сейчас подумаю, как лучше объяснить...",
+        en: "That's a great question. Let me see how to explain it...",
+        tip: "Úsala en lugar de quedarte callado o decir 'ehhh'."
+      },
+      {
+        category: "Para ordenar tu idea",
+        icon: "🗂️",
+        phrase: "Bueno, para mí hay dos puntos importantes: por un lado..., y por otro...",
+        ru: "Для меня есть два важных момента: с одной стороны..., а с другой...",
+        en: "Well, for me there are two key points: on one hand..., and on the other...",
+        tip: "Te da estructura automática y suena muy académico."
+      },
+      {
+        category: "Cuando olvidas una palabra",
+        icon: "🔄",
+        phrase: "No recuerdo la palabra exacta en español, pero me refiero a...",
+        ru: "Я не помню точное слово по-испански, но я имею в виду...",
+        en: "I don't remember the exact word in Spanish, but I mean...",
+        tip: "Nunca traduzcas al ruso: rodea la idea con palabras simples."
+      },
+      {
+        category: "Para resumir tu respuesta",
+        icon: "🎯",
+        phrase: "En resumen, lo que más me motiva es seguir creciendo en esta área.",
+        ru: "Вкратце, больше всего меня мотивирует дальнейший рост в этой сфере.",
+        en: "In short, what motivates me most is to keep growing in this field.",
+        tip: "Sirve como botón de salida cuando no sabes cómo terminar una frase."
+      },
+      {
+        category: "Si no entendiste bien",
+        icon: "👂",
+        phrase: "Disculpa, ¿podrías repetir la última parte? Quiero asegurarme de responder bien.",
+        ru: "Извините, не могли бы вы повторить последнюю часть? Хочу ответить точно.",
+        en: "Excuse me, could you repeat the last part? I want to make sure I answer well.",
+        tip: "Pedir repetición con seguridad demuestra madurez comunicativa."
+      },
+      {
+        category: "Para conectar tu historia",
+        icon: "🌍",
+        phrase: "Vivir en España me ayudó a entender el idioma, y ahora quiero dar el salto en Argentina.",
+        ru: "Жизнь в Испании помогла мне понимать язык, а теперь я хочу сделать шаг в Аргентине.",
+        en: "Living in Spain helped me understand the language, and now I want to take the leap in Argentina.",
+        tip: "Convierte tu experiencia previa en una fortaleza."
+      }
+    ];
+
+    // =========================================================================
+    // DATOS DEL MÓDULO 4: BANCO DE PREGUNTAS DE ENTREVISTA
+    // =========================================================================
+    const interviewQuestions = [
+      {
+        category: "Presentación",
+        question: "¡Hola Iván! Qué gusto conocerte. Para empezar, contame un poco sobre vos y qué te trajo hasta esta maestría.",
+        hint: "1) Saluda cordial. 2) Origen (Rusia) + presente (España). 3) Tu formación base. 4) Por qué esta maestría en Argentina. (Máximo 4-5 frases cortas)."
+      },
+      {
+        category: "Motivación Argentina",
+        question: "Vimos que actualmente vivís en España. ¿Por qué elegiste venir a estudiar a Argentina en lugar de quedarte allá?",
+        hint: "Destaca dos cosas: 1) El prestigio académico de las universidades argentinas en tu área. 2) Tu deseo de vivir una inmersión real en español y conocer una cultura nueva."
+      },
+      {
+        category: "Idioma y Adaptación",
+        question: "La maestría se cursa totalmente en español. ¿Cómo te sentís con el idioma para leer textos académicos y participar en clase?",
+        hint: "Sé honesto y positivo: «Entiendo muy bien el español porque vivo hace 3 años en España. Ahora estoy entrenando activamente mi expresión oral para participar con fluidez en clase»."
+      },
+      {
+        category: "Objetivos del Programa",
+        question: "¿Qué esperás aprender en esta maestría y cómo se conecta con tu experiencia previa?",
+        hint: "Usa el conector: «Por un lado, quiero profundizar en [tema teórico], y por otro, aplicarlo de forma práctica a mi experiencia en [tu área]»."
+      },
+      {
+        category: "Fortalezas",
+        question: "¿Cuál dirías que es tu mayor fortaleza profesional o académica a la hora de trabajar en equipo?",
+        hint: "Elige UNA fortaleza clara + un ejemplo breve. Ej: «Soy muy organizado y sé adaptarme a entornos multiculturales, porque he vivido y trabajado entre Rusia y España»."
+      },
+      {
+        category: "Desafíos / Debilidades",
+        question: "¿Qué aspecto sentís que todavía tenés que mejorar o qué desafío te genera esta maestría?",
+        hint: "Menciona un reto real pero controlado: «A veces soy muy exigente conmigo mismo al hablar en otro idioma, pero estoy practicando todos los días para comunicarme con más naturalidad»."
+      },
+      {
+        category: "Disponibilidad y Compromiso",
+        question: "¿Cómo pensás organizar tus tiempos de estudio y tu mudanza a Argentina si sos admitido?",
+        hint: "Transmite planificación: «Ya tengo organizada mi planificación para viajar con anticipación y dedicarle el tiempo necesario a las clases y lecturas»."
+      },
+      {
+        category: "Cierre de Entrevista",
+        question: "Antes de terminar, ¿tenés alguna pregunta para nosotros o algo más que quieras agregar?",
+        hint: "¡Nunca digas 'no, nada'! Pregunta algo breve: «Sí, muchas gracias. ¿Cómo es la dinámica de las clases, son más teóricas o tienen proyectos prácticos en grupo?»"
+      }
+    ];
+
+    // =========================================================================
+    // FUNCIONES DE UTILIDAD (TOAST, TTS, NAVEGACIÓN, PROGRESO)
+    // =========================================================================
+    function showToast(msg, icon = "✨") {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      document.getElementById("toast-icon").textContent = icon;
+      toast.classList.remove("hidden");
+      requestAnimationFrame(() => {
+        toast.classList.remove("translate-y-4", "opacity-0");
+      });
+      clearTimeout(window.toastTimeout);
+      window.toastTimeout = setTimeout(() => {
+        toast.classList.add("translate-y-4", "opacity-0");
+        setTimeout(() => toast.classList.add("hidden"), 300);
+      }, 2800);
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Tu navegador no soporta audio automático.", "🔇");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      const voices = window.speechSynthesis.getVoices();
+      // Priorizar español de Argentina (es-AR) o español latino/neutro
+      const preferredVoice =
+        voices.find(v => v.lang.includes("es-AR")) ||
+        voices.find(v => v.lang.includes("es-419")) ||
+        voices.find(v => v.lang.includes("es-MX")) ||
+        voices.find(v => v.lang.startsWith("es"));
+      if (preferredVoice) utterance.voice = preferredVoice;
+      utterance.lang = preferredVoice ? preferredVoice.lang : "es-AR";
+      utterance.rate = 0.94; // Velocidad amigable para comprensión clara
+      window.speechSynthesis.speak(utterance);
+      showToast("Escuchando pronunciación...", "🔊");
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      document.querySelectorAll(".module-section").forEach(sec => sec.classList.add("hidden"));
+      document.getElementById(`section-${tabId}`).classList.remove("hidden");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.remove("bg-eerie", "text-white", "shadow-md");
+        btn.classList.add("bg-softpink", "text-eerie");
+      });
+      const activeBtn = document.getElementById(`tab-${tabId}`);
+      activeBtn.classList.remove("bg-softpink", "text-eerie");
+      activeBtn.classList.add("bg-eerie", "text-white", "shadow-md");
+    }
+
+    function updateGlobalProgress() {
+      // Cálculo ponderado de progreso en la clase
+      const mod1Pct = (state.matchedCount / matchingPairs.length) * 30;
+      const mod2Pct = state.mod2Visited ? 20 : 0;
+      const mod3Pct = state.mod3Generated ? 25 : 0;
+      const masteredCount = Object.values(state.questionStatuses).filter(s => s === "mastered").length;
+      const mod4Pct = Math.min(25, (masteredCount / 4) * 25);
+
+      const total = Math.round(mod1Pct + mod2Pct + mod3Pct + mod4Pct);
+      document.getElementById("global-progress-text").textContent = `${total}%`;
+      document.getElementById("global-progress-bar").style.width = `${total}%`;
+    }
+
+    function markModuleVisited(mod) {
+      if (mod === "mod2") {
+        state.mod2Visited = true;
+        updateGlobalProgress();
+        showToast("¡Kit Anti-Bloqueo completado!", "✅");
+      }
+    }
+
+    // =========================================================================
+    // LÓGICA MÓDULO 1: EMPAREJAMIENTO EN DOS COLUMNAS (SIN DESAPARECER)
+    // =========================================================================
+    function initMatchingGame() {
+      const colSpain = document.getElementById("col-spain");
+      const colArg = document.getElementById("col-argentina");
+      colSpain.innerHTML = "";
+      colArg.innerHTML = "";
+
+      const shuffledArg = [...matchingPairs].sort(() => Math.random() - 0.5);
+
+      matchingPairs.forEach(item => {
+        const btnLeft = document.createElement("button");
+        btnLeft.type = "button";
+        btnLeft.id = `left-${item.id}`;
+        btnLeft.dataset.id = item.id;
+        btnLeft.className = "match-item w-full text-left p-4 rounded-2xl bg-softpink/60 hover:bg-lightpink/50 border-2 border-lightpink font-semibold text-sm sm:text-base text-eerie flex items-center justify-between gap-2";
+        btnLeft.innerHTML = `<span>${item.spain}</span><span class="status-badge text-xs font-bold"></span>`;
+        btnLeft.onclick = () => handleSelectLeft(item.id, btnLeft);
+        colSpain.appendChild(btnLeft);
+      });
+
+      shuffledArg.forEach(item => {
+        const btnRight = document.createElement("button");
+        btnRight.type = "button";
+        btnRight.id = `right-${item.id}`;
+        btnRight.dataset.id = item.id;
+        btnRight.className = "match-item w-full text-left p-4 rounded-2xl bg-softpink/60 hover:bg-lightpink/50 border-2 border-lightpink font-semibold text-sm sm:text-base text-eerie flex items-center justify-between gap-2";
+        btnRight.innerHTML = `<span>${item.argentina}</span><span class="status-badge text-xs font-bold"></span>`;
+        btnRight.onclick = () => handleSelectRight(item.id, btnRight);
+        colArg.appendChild(btnRight);
+      });
+    }
+
+    function handleSelectLeft(id, el) {
+      if (el.classList.contains("match-correct")) return;
+      document.querySelectorAll("#col-spain .match-item").forEach(b => b.classList.remove("match-selected"));
+      state.selectedLeft = { id, el };
+      el.classList.add("match-selected");
+      document.getElementById("match-hint").textContent = "👉 Ahora elige su equivalente en Argentina";
+      checkMatch();
+    }
+
+    function handleSelectRight(id, el) {
+      if (el.classList.contains("match-correct")) return;
+      document.querySelectorAll("#col-argentina .match-item").forEach(b => b.classList.remove("match-selected"));
+      state.selectedRight = { id, el };
+      el.classList.add("match-selected");
+      checkMatch();
+    }
+
+    function checkMatch() {
+      if (!state.selectedLeft || !state.selectedRight) return;
+
+      const left = state.selectedLeft;
+      const right = state.selectedRight;
+
+      if (left.id === right.id) {
+        // ¡Acierto! Ambos permanecen visibles iluminados en verde suave con check
+        left.el.classList.remove("match-selected");
+        right.el.classList.remove("match-selected");
+        left.el.classList.add("match-correct");
+        right.el.classList.add("match-correct");
+        left.el.querySelector(".status-badge").textContent = "✅";
+        right.el.querySelector(".status-badge").textContent = "✅";
+
+        state.matchedCount++;
+        document.getElementById("match-score").textContent = state.matchedCount;
+        updateGlobalProgress();
+
+        const pairObj = matchingPairs.find(p => p.id === left.id);
+        speakText(pairObj.argentina);
+        showToast(`¡Correcto! ${pairObj.note}`, "🎉");
+
+        if (state.matchedCount === matchingPairs.length) {
+          document.getElementById("mod1-complete-banner").classList.remove("hidden");
+          document.getElementById("match-hint").textContent = "🏆 ¡Todas las parejas conectadas!";
+        } else {
+          document.getElementById("match-hint").textContent = "👆 Selecciona la siguiente tarjeta";
+        }
+      } else {
+        // Error temporal con vibración visual
+        left.el.classList.add("match-wrong");
+        right.el.classList.add("match-wrong");
+        showToast("Casi... prueba otra combinación", "🔄");
+        setTimeout(() => {
+          left.el.classList.remove("match-selected", "match-wrong");
+          right.el.classList.remove("match-selected", "match-wrong");
+        }, 450);
+      }
+
+      state.selectedLeft = null;
+      state.selectedRight = null;
+    }
+
+    function resetMatchingGame() {
+      state.matchedCount = 0;
+      state.selectedLeft = null;
+      state.selectedRight = null;
+      document.getElementById("match-score").textContent = "0";
+      document.getElementById("mod1-complete-banner").classList.add("hidden");
+      document.getElementById("match-hint").textContent = "👆 Selecciona una tarjeta de España / Libro";
+      initMatchingGame();
+      updateGlobalProgress();
+    }
+
+    // =========================================================================
+    // LÓGICA MÓDULO 2: FLASHCARDS INTERACTIVAS CON TTS
+    // =========================================================================
+    function initFlashcards() {
+      const grid = document.getElementById("flashcards-grid");
+      grid.innerHTML = "";
+
+      antiBlockCards.forEach((card, idx) => {
+        const wrapper = document.createElement("div");
+        wrapper.className = "flip-card h-64";
+        wrapper.onclick = (e) => {
+          // Evitar voltear si se hizo clic en el botón de audio
+          if (e.target.closest("button")) return;
+          wrapper.classList.toggle("flipped");
+          state.mod2Visited = true;
+          updateGlobalProgress();
+        };
+
+        wrapper.innerHTML = `
+          <div class="flip-card-inner shadow-card">
+            <!-- Cara Frontal: Español -->
+            <div class="flip-card-front bg-white border-2 border-lightpink p-6 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider bg-softpink text-eerie px-3 py-1 rounded-full">
+                  ${card.icon} ${card.category}
+                </span>
+                <span class="text-xs font-bold text-flamingo">Voltear ↻</span>
+              </div>
+              <p class="font-fredoka font-bold text-lg sm:text-xl text-eerie leading-snug">
+                «${card.phrase}»
+              </p>
+              <div class="flex items-center justify-between pt-2 border-t border-softpink">
+                <button type="button" onclick="speakText('${card.phrase.replace(/'/g, "\\'")}')" class="bg-flamingo hover:bg-eerie text-white font-fredoka font-bold text-xs px-4 py-2 rounded-xl transition flex items-center gap-1.5">
+                  <span>🔊</span> Escuchar
+                </button>
+                <span class="text-xs text-eerie/60 font-semibold">Clic para ver RU/EN</span>
+              </div>
+            </div>
+
+            <!-- Cara Trasera: Apoyo Ruso / Inglés + Tip -->
+            <div class="flip-card-back bg-eerie text-white border-2 border-flamingo p-6 flex flex-col justify-between">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-lightpink uppercase">Apoyo rápido</span>
+                  <span class="text-xs text-white/60">Volver ↺</span>
+                </div>
+                <div class="bg-white/10 p-2.5 rounded-xl">
+                  <p class="text-xs text-lightpink font-bold">🇷🇺 Ruso:</p>
+                  <p class="text-xs sm:text-sm font-semibold text-white mt-0.5">${card.ru}</p>
+                </div>
+                <div class="bg-white/10 p-2.5 rounded-xl">
+                  <p class="text-xs text-lightpink font-bold">🇬🇧 Inglés:</p>
+                  <p class="text-xs font-semibold text-white/90 mt-0.5">${card.en}</p>
+                </div>
+              </div>
+              <p class="text-xs text-flamingo font-semibold">💡 ${card.tip}</p>
+            </div>
+          </div>
+        `;
+        grid.appendChild(wrapper);
+      });
+    }
+
+    // =========================================================================
+    // LÓGICA MÓDULO 3: CONSTRUCTOR DE PRESENTACIÓN + ENTER KEY SUPPORT
+    // =========================================================================
+    function insertAnchor(inputId, text) {
+      const input = document.getElementById(inputId);
+      input.value = text;
+      input.focus();
+      showToast("Frase ancla insertada. ¡Personalízala!", "✍️");
+    }
+
+    function initBuilderEnterNavigation() {
+      document.querySelectorAll(".builder-input").forEach(input => {
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            const nextId = input.dataset.next;
+            if (nextId === "generate") {
+              generatePitchCard();
+            } else if (nextId) {
+              document.getElementById(nextId).focus();
+            }
+          }
+        });
+      });
+    }
+
+    function generatePitchCard() {
+      const s1 = document.getElementById("step1-input").value.trim() || "Soy Iván, soy de Rusia y vivo en España hace tres años.";
+      const s2 = document.getElementById("step2-input").value.trim() || "Tengo formación y experiencia previa en mi área profesional.";
+      const s3 = document.getElementById("step3-input").value.trim() || "Quiero cursar esta maestría para seguir especializándome.";
+      const s4 = document.getElementById("step4-input").value.trim() || "Elegí Argentina por su nivel académico y para sumergirme en el español.";
+
+      document.getElementById("out-1").textContent = s1;
+      document.getElementById("out-2").textContent = s2;
+      document.getElementById("out-3").textContent = s3;
+      document.getElementById("out-4").textContent = s4;
+
+      state.mod3Generated = true;
+      updateGlobalProgress();
+      showToast("¡Tarjeta de apoyo visual actualizada!", "🧭");
+    }
+
+    function speakPitch() {
+      const fullText = [
+        document.getElementById("out-1").textContent,
+        document.getElementById("out-2").textContent,
+        document.getElementById("out-3").textContent,
+        document.getElementById("out-4").textContent
+      ].join(" ");
+      speakText(fullText);
+    }
+
+    function copyPitch() {
+      const textToCopy = `PRESENTACIÓN DE IVÁN (PUNTOS CLAVE):\n1. ${document.getElementById("out-1").textContent}\n2. ${document.getElementById("out-2").textContent}\n3. ${document.getElementById("out-3").textContent}\n4. ${document.getElementById("out-4").textContent}`;
+      const tempArea = document.createElement("textarea");
+      tempArea.value = textToCopy;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand("copy");
+        showToast("¡Puntos clave copiados al portapapeles!", "📋");
+      } catch (err) {
+        showToast("No se pudo copiar automáticamente.", "⚠️");
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    // =========================================================================
+    // LÓGICA MÓDULO 4: SIMULADOR DE ENTREVISTA EN VIVO + TEMPORIZADOR
+    // =========================================================================
+    function renderQuestionsList() {
+      const listEl = document.getElementById("questions-list");
+      listEl.innerHTML = "";
+
+      interviewQuestions.forEach((q, idx) => {
+        const status = state.questionStatuses[idx];
+        let statusBadge = "⚪";
+        if (status === "mastered") statusBadge = "✅";
+        if (status === "practice") statusBadge = "🔄";
+
+        const isCurrent = idx === state.currentQuestionIndex;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.onclick = () => selectQuestion(idx);
+        btn.className = `w-full text-left p-3 rounded-xl text-xs font-semibold transition flex items-start justify-between gap-2 border ${
+          isCurrent
+            ? "bg-flamingo text-eerie border-white font-bold"
+            : "bg-white/5 hover:bg-white/15 text-white/90 border-white/10"
+        }`;
+        btn.innerHTML = `
+          <span class="line-clamp-2">${idx + 1}. ${q.category}: ${q.question}</span>
+          <span class="shrink-0 text-sm">${statusBadge}</span>
+        `;
+        listEl.appendChild(btn);
+      });
+
+      const masteredTotal = Object.values(state.questionStatuses).filter(s => s === "mastered").length;
+      document.getElementById("mastered-counter").textContent = `${masteredTotal} / ${interviewQuestions.length}`;
+    }
+
+    function selectQuestion(idx) {
+      state.currentQuestionIndex = idx;
+      const q = interviewQuestions[idx];
+      document.getElementById("question-category-badge").textContent = q.category;
+      document.getElementById("current-question-text").textContent = `«${q.question}»`;
+      document.getElementById("question-hint-text").textContent = q.hint;
+      document.getElementById("question-hint-box").classList.add("hidden");
+      resetTimer();
+      renderQuestionsList();
+    }
+
+    function nextRandomQuestion() {
+      let nextIdx;
+      do {
+        nextIdx = Math.floor(Math.random() * interviewQuestions.length);
+      } while (nextIdx === state.currentQuestionIndex && interviewQuestions.length > 1);
+      selectQuestion(nextIdx);
+      speakCurrentQuestion();
+    }
+
+    function speakCurrentQuestion() {
+      const q = interviewQuestions[state.currentQuestionIndex];
+      speakText(q.question);
+    }
+
+    function toggleQuestionHint() {
+      document.getElementById("question-hint-box").classList.toggle("hidden");
+    }
+
+    function markQuestionStatus(status) {
+      state.questionStatuses[state.currentQuestionIndex] = status;
+      renderQuestionsList();
+      updateGlobalProgress();
+      if (status === "mastered") {
+        showToast("¡Pregunta marcada como dominada!", "✅");
+      } else {
+        showToast("Guardada para repasar después", "🔄");
+      }
+    }
+
+    // Temporizador de 60 segundos
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(state.timerSeconds / 60)).padStart(2, "0");
+      const secs = String(state.timerSeconds % 60).padStart(2, "0");
+      const display = document.getElementById("timer-display");
+      display.textContent = `${mins}:${secs}`;
+      if (state.timerSeconds <= 10) {
+        display.classList.remove("text-lightpink");
+        display.classList.add("text-red-400");
+      } else {
+        display.classList.remove("text-red-400");
+        display.classList.add("text-lightpink");
+      }
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById("timer-btn");
+      if (state.timerRunning) {
+        clearInterval(state.timerInterval);
+        state.timerRunning = false;
+        btn.textContent = "Reanudar";
+      } else {
+        state.timerRunning = true;
+        btn.textContent = "Pausar";
+        state.timerInterval = setInterval(() => {
+          if (state.timerSeconds > 0) {
+            state.timerSeconds--;
+            updateTimerDisplay();
+          } else {
+            clearInterval(state.timerInterval);
+            state.timerRunning = false;
+            btn.textContent = "Iniciar 60s";
+            showToast("¡Tiempo cumplido! Excelente práctica de síntesis.", "⏱️");
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(state.timerInterval);
+      state.timerRunning = false;
+      state.timerSeconds = 60;
+      document.getElementById("timer-btn").textContent = "Iniciar 60s";
+      updateTimerDisplay();
+    }
+
+    // =========================================================================
+    // INICIALIZACIÓN AL CARGAR LA PÁGINA
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      // Precargar voces TTS si el navegador las carga de forma asíncrona
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.getVoices();
+        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+      }
+      initMatchingGame();
+      initFlashcards();
+      initBuilderEnterNavigation();
+      renderQuestionsList();
+      updateGlobalProgress();
+    });
+  </script>
+</body>
+</html>
